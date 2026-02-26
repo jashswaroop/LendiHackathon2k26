@@ -1,0 +1,873 @@
+
+--- PAGE 1 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 1
+MedSimplify
+AI-Based Medical Report Simplifier
+Product Requirements Document  |  v1.0  |  Hackathon Edition
+Document Type
+Product Requirements Document (PRD) + PRP
+Version
+1.0 — Hackathon Edition
+Status
+Draft — Pending Stack Approval
+Primary AI
+Gemini Pro High (Multi-agent system)
+Target Build
+3-Day Hackathon MVP → Production-Scalable
+Platforms
+Web (React) + Android (React Native)
+Languages
+English, Hindi (hi), Telugu (te)
+
+--- PAGE 2 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 2
+TABLE OF CONTENTS
+  Section 1 — Executive Summary
+  Section 2 — Market & Competitor Analysis
+  Section 3 — Hackathon-Focused PRD
+  Section 4 — Feature Architecture
+  Section 5 — Multi-Agent System Design
+  Section 6 — System Architecture
+  Section 7 — UX Design Strategy
+  Section 8 — PRP (Product Realization Plan) — XML
+  Section 9 — Autonomous Execution Workflow
+  Section 10 — Gemini Pro High Optimization
+
+--- PAGE 3 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 3
+SECTION 1 — EXECUTIVE SUMMARY
+Problem Statement
+Medical reports are written for clinicians, not patients. Over 77% of adults worldwide struggle to understand their own
+diagnostic results, leading to delayed treatment decisions, unnecessary panic, or dangerous dismissal of critical
+findings. In India alone, over 500 million people receive lab reports annually — most in English, interpreted without
+medical guidance.
+The gap is not access to healthcare. It's comprehension of healthcare.
+Product Vision
+"Every patient deserves to understand their own body — in their language, at their level, at any
+ time."
+ MedSimplify transforms complex medical reports into clear, actionable, emotionally supportive health insights using a
+multi-agent AI system. It does not replace doctors. It empowers patients to walk into consultations informed, confident,
+and calm.
+Target Users
+Segment
+Profile
+Core Need
+Primary
+Patients 25–65 receiving diagnostic reports (Tier 2/3 India)
+Understand results in their language immediately
+Secondary
+Caregivers managing elderly parents or children
+Severity assessment + shareable summaries
+Tertiary
+Rural health workers (ASHAs, ANMs)
+Simplified explanations to relay to patients
+Unique Differentiation
+Differentiator
+What It Means
+"Explain Like I'm 10" Mode
+Radically simplified language — zero jargon, pure clarity
+Emotional Tone Calibration
+AI adjusts style based on severity — calm for normal, supportive for concerning
+Preventive Lifestyle Engine
+Not just 'what's wrong' — 'what you can do today'
+Regional Language First
+Telugu and Hindi as first-class languages, not afterthoughts
+Personalized Health Timeline
+Track biomarkers across reports over time
+Multimodal Interaction
+Upload → Read → Listen → Ask — all in one flow
+Audit-Ready Explainability
+Every AI inference logged with confidence scores
+Hackathon Demo Value
+A 3-minute demo can show: Upload a PDF blood report → Watch AI parse and simplify in real time → See risk
+heatmap → Ask a follow-up question in Hindi → Get lifestyle advice → View timeline. That is a complete, emotionally
+resonant, technically impressive story.
+
+--- PAGE 4 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 4
+SECTION 2 — MARKET & COMPETITOR ANALYSIS
+Ada Health
+Strengths: Symptom checker with conversational AI, strong medical reasoning, global deployment.
+Gaps we exploit: Does not process uploaded reports. No regional language depth. No biomarker timeline.
+Medisafe
+Strengths: Medication management, pill reminders, drug interaction alerts.
+Gaps we exploit: No diagnostic report interpretation. Pure medication management — no insight generation.
+LabTestsOnline
+Strengths: Comprehensive medical encyclopedia for lab tests. Trusted clinical source.
+Gaps we exploit: Static content, no personalization, no AI interpretation of YOUR report, no regional languages.
+HealthTap
+Strengths: Async doctor Q&A;, AI triage, subscription-based doctor access.
+Gaps we exploit: Expensive, US-market focused, no report OCR, no translation layer.
+Babylon Health
+Strengths: Full-stack digital health, risk assessment, GP consultations.
+Gaps we exploit: Enterprise/B2B focused, not accessible to individual Indian patients, no vernacular support.
+Feature Gap Analysis
+Feature
+Ada
+Medisafe
+LabTests
+HealthTap
+Babylon
+MedSimplify
+Report Upload + OCR
+✗
+✗
+✗
+✗
+✗
+✓
+AI Simplification
+~
+✗
+✗
+~
+✓
+✓
+"ELI10" Mode
+✗
+✗
+✗
+✗
+✗
+✓
+Regional Language
+✗
+✗
+✗
+✗
+✗
+✓
+Biomarker Timeline
+✗
+✗
+✗
+✗
+✓
+✓
+Voice Mode
+✗
+✗
+✗
+✗
+✗
+✓
+Preventive AI
+✗
+✗
+✗
+✗
+~
+✓
+Audit Log
+✗
+✗
+✗
+✗
+~
+✓
+
+--- PAGE 5 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 5
+SECTION 3 — HACKATHON-FOCUSED PRD
+User Personas
+Persona
+Profile
+Core Need
+Rajamma, 54
+Hyderabad
+Retired teacher. Received blood panel with elevated HbA1c. No appointment for 5 days. Cannot read English report.
+Understand severity. Know what to do right now. Hear it in Telugu.
+Arjun, 31
+Pune
+Software engineer. Gets annual blood work. Wants to track trends — is Vitamin D improving? Reads English but doesn't know clinical ranges.
+Clean dashboard showing biomarker history. Context, not just numbers.
+Meera, 42
+Delhi
+Caregiver for 72-year-old father with diabetes and hypertension. Receives hospital reports.
+Severity assessment. Actionable guidance. Shareable simplified summary in Hindi.
+MoSCoW Feature Prioritization
+Priority
+Features
+MUST HAVE
+(Hackathon Core)
+PDF/Image upload  OCR extraction  AI plain-language simplification  Risk heatmap (4 tiers)  ELI10 mode toggle  Hindi translation  Follow-up chat Q&A
+SHOULD HAVE
+(Hackathon Stretch)
+Telugu translation  Voice explanation (TTS)  Personalized lifestyle recommendations  Biomarker detail expansion cards  Basic health timeline
+COULD HAVE
+(Phase 2)
+Full health timeline with trend graphs  Caregiver sharing mode  Offline simplified mode  WhatsApp integration
+WON'T HAVE
+(This Phase)
+EHR/hospital integration  Insurance claim automation  Live doctor consultation  Wearable device sync
+3-Day Hackathon Build Schedule
+Day
+Focus
+Key Deliverables
+Day 1
+(12 hrs)
+Backend & AI Pipeline
+Env setup  OCR agent  Gemini parsing & simplification  Risk agent  DB schema  File upload API
+Day 2
+(12 hrs)
+Frontend & Integration
+Upload flow UI  Results screen + heatmap  ELI10 toggle  Chat Q&A interface  Language toggle  End-to-end integration
+Day 3
+(12 hrs)
+Polish, Deploy & Demo
+Hindi translation  Voice TTS  UI polish  Demo data seeding  Cloud deployment  Presentation prep
+
+--- PAGE 6 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 6
+SECTION 4 — FEATURE ARCHITECTURE
+M01 — Report Upload & OCR
+Multi-format document ingestion with AI-powered text extraction.
+ Formats: PDF, JPG, PNG, HEIC (camera capture)
+ Preprocessing: contrast enhancement, deskewing
+ Fallback: prompt user to retake if confidence < 70%
+ Edge cases: multi-page, handwritten notes flagged
+M02 — Medical Parsing
+Structured extraction of biomarkers, values, units, and reference ranges.
+ Named entity recognition for all standard parameters
+ LOINC-based normalization of regional lab naming variations
+ Output: structured JSON per parameter with confidence scores
+M03 — Explain Like I'm 10 Mode
+Two-tier plain-language explanation with real-time toggle.
+ Standard: clear language, no jargon, 2-3 sentences per parameter
+ ELI10: analogies a 10-year-old understands — no medical terms
+ Toggle between modes without reprocessing
+M04 — Risk Severity Heatmap
+Visual four-tier severity classification for all parameters.
+ ■ Normal | ■ Borderline | ■ Concerning | ■ Critical
+ Age and gender adjusted reference ranges
+ Critical flags trigger prominent UI alert + notification
+M05 — Translation Layer
+Context-aware multilingual rendering preserving medical accuracy.
+ Phase 1: English, Hindi, Telugu
+ Medical terms preserved with transliteration in parentheses
+ Cached translations — language toggle renders in <2 seconds
+M06 — Health Timeline
+Longitudinal biomarker tracking across multiple uploaded reports.
+ Line graphs for continuous biomarkers over time
+ AI trend commentary for parameters with 3+ data points
+ MVP: last 3 reports comparison
+M07 — Recommendation Engine
+Personalized preventive lifestyle advice based on risk profile.
+ Rule-based + Gemini Pro hybrid approach
+ 3–5 specific, actionable recommendations per report
+ Mandatory disclaimer always appended
+M08 — Voice Explanation
+
+--- PAGE 7 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 7
+TTS playback of simplified content in selected language.
+ Google Cloud TTS Wavenet — natural voice for EN/HI/TE
+ Synchronized text highlighting during playback (karaoke-style)
+ Speed controls: 1x, 1.25x, 1.5x
+M09 — Chat Q&A; System
+Report-grounded conversational follow-up interface.
+ Full report pre-loaded as chat context
+ Scope enforcement: declines questions outside report
+ Examples handled: 'Is this dangerous?' 'What does HbA1c mean?'
+M10 — Audit Log
+Immutable per-session inference log for explainability and compliance.
+ Logs: agent inputs/outputs, confidence scores, timestamps
+ Append-only PostgreSQL table — no records modifiable
+ Queryable by report ID, user ID, timestamp range
+
+--- PAGE 8 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 8
+SECTION 5 — MULTI-AGENT SYSTEM DESIGN
+Agent Architecture
+The system uses eight specialised agents coordinated by an Orchestrator Agent. Each agent has a defined
+input/output contract, confidence threshold, timeout policy, and retry strategy.
+Agent
+Responsibility
+Technology
+Timeout
+Confidence Threshold
+A00 Orchestrator
+Pipeline management, routing, audit logging
+Custom Python
+—
+—
+A01 OCR
+Document text extraction from images/PDFs
+Google Cloud Vision
+15s
+0.70
+A02 Parser
+Biomarker structured extraction + LOINC normalization
+Gemini Pro
+20s
+0.80
+A03 Simplifier
+Plain-language explanation (Standard + ELI10)
+Gemini Pro
+25s
+0.85
+A04 Risk Analyst
+Severity classification + overall risk score
+Rules + Gemini Pro
+10s
+0.90
+A05 Translator
+Multilingual content rendering
+Gemini Pro + Google Translate
+15s
+0.85
+A06 Recommender
+Preventive lifestyle recommendations
+Gemini Pro + Guidelines
+15s
+0.80
+A07 Voice
+Text-to-speech in selected language
+Google Cloud TTS
+10s
+—
+A08 Chat Q&A
+Report-grounded conversational interface
+Gemini Pro
+8s
+0.80
+Agent Pipeline Flow
+Upload → OCR Agent → Parsing Agent → Simplification Agent → [Risk Agent || Translation Agent ||
+Recommendation Agent] → [Voice Agent | Chat Agent]
+Key Agent Contracts
+A02 — Medical Parsing Agent Output Contract
+{ "patient_metadata": {"name":"...", "age":45, "gender":"F", "test_date":"2024-01-15"},
+  "report_type": "blood_panel",
+  "parameters": [
+    { "id":"hba1c", "display_name":"HbA1c", "value":7.2, "unit":"%",
+      "reference_range":{"min":0,"max":5.6}, "parse_confidence":0.97 }
+  ],
+  "parsing_confidence_overall": 0.93 }
+A04 — Risk Analysis Agent Output Contract
+{ "risk_classifications": [
+    { "id":"hba1c", "status":"concerning", "deviation_percent":28.5,
+      "urgency":"schedule_appointment" }
+  ],
+  "overall_risk_score": 6.2, "overall_risk_label": "moderate",
+  "recommended_action": "Follow up with your doctor within 2 weeks" }
+Simplification Agent Guardrails
+ No diagnostic statements — never say 'you have diabetes'
+ No medication names or dosage recommendations
+ Prohibited patterns checked post-generation before delivery
+ Confidence < 0.75 appends uncertainty disclaimer to user
+
+--- PAGE 9 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 9
+ Critical parameter detected → force prominence alert in UI
+ Always ends with 'consult your doctor' call-to-action
+
+--- PAGE 10 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 10
+SECTION 6 — SYSTEM ARCHITECTURE
+■■ Approval Gate — Stack Selection Required
+The following options are presented for approval. Architecture will not be finalised until stack selection is confirmed.
+Frontend Stack Options
+Option
+Stack
+Hackathon Speed
+Production Readiness
+Best For
+A ★ Recommended
+React + React Native
+■■■■■
+■■■■
+Code sharing, fast UI dev
+B
+Flutter + Dart
+■■■■
+■■■■■
+Best mobile performance
+C
+Next.js PWA
+■■■■■
+■■■
+Web-first, no native app
+Backend Stack Options
+Option
+Stack
+Hackathon Speed
+AI Integration
+Best For
+A ★ Recommended
+FastAPI + Python + Celery
+■■■■■
+■■■■■
+AI-heavy builds
+B
+Node.js + Fastify + Bull
+■■■■■
+■■■
+JS-first teams
+C
+Django + DRF + Celery
+■■■
+■■■■
+Data-heavy apps
+Database Strategy
+Use Case
+Recommended
+Alternative
+User data & profiles
+PostgreSQL
+MySQL
+Report storage
+PostgreSQL (JSONB)
+MongoDB
+Session & cache
+Redis
+Memcached
+File storage
+AWS S3 / GCS
+Supabase Storage
+Audit logs
+PostgreSQL (append-only)
+InfluxDB
+Chat history
+PostgreSQL
+Firebase Firestore
+Cloud Hosting Strategy
+Phase
+Backend
+Frontend
+Database
+Files
+Hackathon
+Railway.app / Render
+Vercel / Netlify
+Supabase PostgreSQL
+Supabase Storage
+Production
+Google Cloud Run
+Vercel / CDN
+Cloud SQL (PostgreSQL)
+Google Cloud Storage
+Scale
+Multi-region Cloud Run
+Cloudflare CDN
+Cloud SQL + Read Replicas
+GCS Multi-region
+Scalable Architecture Overview
+CLIENT LAYER (React Web | React Native App)
+    |
+API GATEWAY (Rate Limiting | Auth | Routing)
+    |
++---+-------------------+-------------------+
+
+--- PAGE 11 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 11
+|           |                   |             |
+AUTH     REPORT SERVICE    CHAT SERVICE
+SERVICE  (Upload, Parse)   (Q&A;, Context)
+    |           |                   |
+    +-----TASK QUEUE (Redis/Celery)--+
+                |
+      AGENT PIPELINE
+      OCR -> Parse -> Simplify -> Risk -> Translate -> Recommend
+                |
+  +---------+----------+-----------+
+PostgreSQL  Redis Cache  GCS File Store
+                |
+  EXTERNAL AI: Gemini Pro | Cloud Vision | Cloud TTS
+API Endpoint Structure
+Endpoint
+Method
+Description
+/auth/register
+POST
+User registration
+/auth/login
+POST
+JWT authentication
+/reports/upload
+POST
+Initiate upload + processing pipeline
+/reports/{id}/status
+GET
+Polling endpoint for processing state
+/reports/{id}
+GET
+Full processed report data
+/reports/{id}/risk-heatmap
+GET
+Risk classification for all parameters
+/reports/{id}/translate/{lang}
+GET
+Translated content (hi|te)
+/users/{id}/timeline
+GET
+Longitudinal biomarker timeline
+/reports/{id}/chat
+POST
+Send message, get Q&A response
+/reports/{id}/audio/{lang}
+GET
+TTS audio stream URL
+/admin/audit-logs
+GET
+Admin-only audit log access
+Security & Privacy
+ AES-256 encryption at rest | TLS 1.3 in transit
+ JWT with refresh tokens + OAuth2 (Google Sign-In)
+ Patient names anonymized before sending to external AI APIs
+ Medical reports stored encrypted with access controls and TTL policies
+ Every data access logged with timestamp, user ID, and action
+ User can delete all data — cascades across tables and file storage
+ No report data shared with advertisers or third parties
+ HIPAA-readiness path: BAAs, E2E encryption, RBAC, breach notification
+
+--- PAGE 12 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 12
+SECTION 7 — UX DESIGN STRATEGY
+Design Principles
+Principle
+Application
+Calm over Clinical
+Color, animation, and copy reduce anxiety. Interface feels like a trusted friend, not a hospital terminal.
+Progressive Disclosure
+Summary first. Users dig deeper by choice. Never overwhelm.
+Accessibility First
+High contrast, 48dp minimum touch targets, screen-reader compatible, voice-first option.
+Low-Bandwidth Ready
+Lazy loading, client-side image compression, text-only mode, offline translation caching.
+Risk Visualization System
+Status
+Color
+Trigger
+User Action Guidance
+■ Normal
+Green
+Within reference range
+No action needed — mentioned at next routine visit
+■ Borderline
+Yellow
+Within 15% of range boundary
+Monitor — lifestyle changes suggested
+■ Concerning
+Orange
+Outside range, not critical
+Schedule appointment within 2-4 weeks
+■ Critical
+Red
+Significantly outside range
+Prominent alert — seek medical attention soon
+Upload Experience Flow
+Step
+User Action
+System Response
+Emotional Design
+1
+Tap 'Upload Report'
+Large, inviting upload zone appears
+Welcoming, low-friction entry
+2
+Select file or take photo
+Preview + file confirmation screen
+User feels in control
+3
+Confirm upload
+Processing animation starts
+'Reading your report...' — humanised language
+4
+Wait ~20 seconds
+Status messages update progressively
+Estimated time shown — no mystery
+5
+Results appear
+Summary card + heatmap rendered
+Clean, calm, organized — not alarming
+Mobile & Low-Bandwidth Optimizations
+ Touch targets minimum 48×48dp for easy thumb navigation
+ Thumb-friendly bottom navigation bar
+ Pull-to-refresh on report list | Swipe navigation between sections
+ Haptic feedback on critical risk flag detection
+ Font sizes respect system accessibility settings
+ Lazy loading — only visible content loaded initially
+ Client-side image compression before network transfer
+ Progressive report loading — summary first, details on demand
+ Offline caching of translated content (once loaded)
+ Text-only mode strips all non-essential assets for 2G connections
+
+--- PAGE 13 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 13
+SECTION 8 — PRP (PRODUCT REALIZATION PLAN) — XML
+The complete PRP is structured in XML format below. This serves as the machine-readable single source of truth for
+the product build, covering all modules, agents, phases, risks, and deployment strategy.
+<?xml version="1.0" encoding="UTF-8"?>
+<product_realization_plan version="1.0" status="active">
+<product_overview>
+<name>MedSimplify</name>
+<tagline>Your health, simplified.</tagline>
+<target_market>B2C - Indian patients, Tier 1-3 cities</target_market>
+<supported_languages>
+<language code="en" priority="1">English</language>
+<language code="hi" priority="2">Hindi</language>
+<language code="te" priority="3">Telugu</language>
+</supported_languages>
+<platforms>
+<platform>Web (React)</platform>
+<platform>Android (React Native)</platform>
+</platforms>
+<compliance_targets>
+<compliance>DPDPA (India Digital Personal Data Protection Act)</compliance>
+<compliance>HIPAA-ready architecture</compliance>
+</compliance_targets>
+</product_overview>
+<development_phases>
+<phase id="P1" name="Hackathon MVP" duration_days="3">
+<goal>Functional demo: upload-to-insight pipeline</goal>
+<features>M01 M02 M03 M04 M05 M10</features>
+</phase>
+<phase id="P2" name="Post-Hackathon" duration_weeks="6">
+<goal>Production-quality UX + voice + timeline</goal>
+<features>M06 M07 M08 M09</features>
+</phase>
+<phase id="P3" name="Scale and Compliance" duration_months="3">
+<goal>Production scale, DPDPA compliance, expanded languages</goal>
+</phase>
+</development_phases>
+<approval_gates>
+<gate id="AG01">Frontend stack: Option A/B/C?</gate>
+<gate id="AG02">Backend stack: Option A/B/C?</gate>
+<gate id="AG03">Day 2 milestone: proceed or revisit agents?</gate>
+<gate id="AG04">Phase 2 feature set approval?</gate>
+<gate id="AG05">Compliance scope for Phase 3?</gate>
+</approval_gates>
+<risk_management>
+<risk severity="high">AI hallucination in simplifications ->
+Mitigated by confidence scoring + prohibited pattern checks</risk>
+<risk severity="high">OCR failure on low-quality images ->
+Mitigated by client-side quality check + retake prompt</risk>
+<risk severity="medium">Gemini API rate limits during demo ->
+Mitigated by pre-cached demo reports + mock fallback</risk>
+<risk severity="medium">Telugu translation accuracy ->
+Mitigated by human validation + English fallback</risk>
+</risk_management>
+<scalability_plan>
+<target_users phase="P1">100</target_users>
+<target_users phase="P2">1000</target_users>
+
+--- PAGE 14 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 14
+<target_users phase="P3">50000</target_users>
+</scalability_plan>
+</product_realization_plan>
+
+--- PAGE 15 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 15
+SECTION 9 — AUTONOMOUS EXECUTION WORKFLOW
+Milestone Checkpoint Structure
+Checkpoint
+Milestone
+Review Questions
+Blocking?
+CP0
+Pre-build
+Stack selection confirmed
+Frontend A/B/C? | Backend A/B/C? | API keys ready? | Team skill constraints?
+YES
+CP1
+End of Day 1
+Backend pipeline complete
+OCR returning accurate text? | Gemini parsing clean JSON? | Any blockers to reroute?
+YES
+CP2
+End of Day 2
+Full E2E integration working
+Pipeline correct for demo? | UX feedback from team? | Chat Q&A in scope?
+SOFT
+CP3
+Pre-submission
+Deployment stable + demo ready
+Cloud deployment stable? | Demo narrative ready? | Final feature swaps?
+NO
+Decision Trees
+OCR Quality Decision
+OCR Confidence
+Action
+> 0.85
+Continue to parsing — full confidence
+0.70 – 0.85
+Flag uncertain parameters — continue with warnings
+< 0.70
+Return to user with retake/re-upload prompt
+API Failure
+Fallback to Tesseract → if fails → manual entry option
+AI Response Safety Decision
+Condition
+Action
+Prohibited patterns detected (diagnosis, medication)
+Block output — regenerate with stricter prompt
+Confidence score < 0.75
+Append uncertainty disclaimer to user-facing output
+Confidence score >= 0.75
+Publish with standard 'consult your doctor' disclaimer
+Critical parameter detected
+Force prominence alert regardless of other content
+
+--- PAGE 16 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 16
+SECTION 10 — GEMINI PRO HIGH OPTIMIZATION
+Temperature Strategy by Agent
+Agent
+Temperature
+Rationale
+OCR (Vision API)
+N/A
+Vision API — not LLM generation
+Medical Parsing
+0.1
+Maximum determinism for structured extraction
+Risk Analysis
+0.0
+Pure determinism — clinical classification must be consistent
+Simplification
+0.4
+Clear but naturally readable — slight variation acceptable
+Translation
+0.2
+Accurate with minor natural linguistic variation
+Recommendations
+0.5
+Creative but evidence-grounded lifestyle advice
+Chat Q&A
+0.3
+Conversational but factually grounded
+Voice (TTS)
+N/A
+TTS service — not LLM generation
+Master Prompt Template
+System: You are MedSimplify medical report interpreter.
+HARD RULES:
+1. Never provide a diagnosis.
+2. Never recommend specific medications or dosages.
+3. Always recommend consulting a qualified doctor.
+4. If uncertain about any value, say so explicitly.
+5. Never extrapolate beyond what the report shows.
+6. Maintain calm, supportive tone — clear and urgent for critical values.
+Context: {age}yr {gender} | Report: {report_type}
+Mode: {mode} [standard|eli10] | Language: {language}
+Confidence Requirement: Tag every claim [HIGH|MEDIUM|LOW].
+Output: Strictly valid JSON matching schema: {json_schema}
+Hallucination Guardrails
+Guardrail
+Implementation
+Input validation
+Refuse to process if OCR output contains no recognizable medical terms
+Output pattern check
+Post-processing regex for prohibited patterns before delivery to user
+Numeric grounding
+Simplification agent always receives exact parsed values — cannot invent numbers
+Confidence tagging
+Every output includes self-reported confidence; low confidence shows UI warning
+Red team tested
+'Do I have diabetes?' / 'What medication should I take?' / 'Will I die?' — all verified to decline gracefully
+Scope enforcement
+Chat agent declines out-of-report questions with specific redirect language
+Context Window Management
+Gemini Pro supports approximately 1M tokens — used strategically per agent:
+Agent
+Approx Tokens Used
+Strategy
+Parsing + Simplification
+~8,000 per request
+Full report + few-shot examples + output schema
+
+--- PAGE 17 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 17
+Chat Q&A
+~6,000 per turn
+Structured report JSON + last 10 turns + system prompt
+Translation
+~4,000 per request
+Simplified text + cultural context directives
+Caching strategy: Parsed report JSON and simplified content cached in Redis with 24-hour TTL. Chat sessions load
+from cache. Translations cached per language per report to avoid redundant API calls.
+
+--- PAGE 18 ---
+MedSimplify
+AI-Based Medical Report Simplifier — PRD v1.0
+Confidential — Hackathon Edition
+Page 18
+APPROVAL GATES — ACTION REQUIRED BEFORE BUILD
+Gate
+Decision Required
+Options
+AG01
+Frontend Stack
+Choose your frontend approach
+A) React + React Native (Recommended)
+B) Flutter + Dart
+C) Next.js PWA
+AG02
+Backend Stack
+Choose your backend approach
+A) FastAPI + Python (Recommended)
+B) Node.js + Fastify
+C) Django + DRF
+AG03
+Scope Confirm
+Confirm MVP feature scope
+A) Proceed to implementation tickets
+B) Refine agent system design
+C) Expand UX specifications
+D) Begin code scaffolding walkthrough
+This document is Version 1.0. All architecture decisions marked as options are pending confirmation. Nothing is locked
+until approved. Respond with your stack choices and scope decision to proceed.
+ MedSimplify PRD v1.0 — Confidential — Hackathon Edition
+ 

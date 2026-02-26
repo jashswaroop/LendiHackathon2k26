@@ -1,0 +1,493 @@
+{
+    "_meta": {
+        "version": "1.0",
+        "note": "Reference ranges are for adults. All age/gender adjustments applied per-patient in A04 Risk Agent.",
+        "sources": [
+            "WHO guidelines",
+            "ICMR reference values",
+            "AIIMS clinical standards"
+        ]
+    },
+    "hba1c": {
+        "display_name": "HbA1c",
+        "unit": "%",
+        "normal": {
+            "min": 4.0,
+            "max": 5.6
+        },
+        "borderline": {
+            "min": 5.7,
+            "max": 6.4
+        },
+        "concerning_threshold": 6.5,
+        "critical_threshold": 9.0,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Blood Sugar Stickiness",
+        "description": "Measures average blood sugar over 3 months"
+    },
+    "fasting_glucose": {
+        "display_name": "Fasting Glucose",
+        "unit": "mg/dL",
+        "normal": {
+            "min": 70,
+            "max": 100
+        },
+        "borderline": {
+            "min": 100,
+            "max": 125
+        },
+        "concerning_threshold": 126,
+        "critical_threshold": 300,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Morning Sugar Level",
+        "description": "Blood sugar level after 8+ hours of fasting"
+    },
+    "hemoglobin": {
+        "display_name": "Hemoglobin",
+        "unit": "g/dL",
+        "normal_male": {
+            "min": 13.5,
+            "max": 17.5
+        },
+        "normal_female": {
+            "min": 12.0,
+            "max": 16.0
+        },
+        "borderline_low_male": 12.0,
+        "borderline_low_female": 10.5,
+        "critical_low": 7.0,
+        "critical_high": 20.0,
+        "gender_adjustment": true,
+        "age_adjustment": false,
+        "eli10_name": "Oxygen Carrier Count",
+        "description": "Protein in red blood cells that carries oxygen"
+    },
+    "wbc": {
+        "display_name": "White Blood Cell Count",
+        "unit": "cells/mcL",
+        "normal": {
+            "min": 4000,
+            "max": 11000
+        },
+        "borderline_low": 3500,
+        "borderline_high": 12000,
+        "critical_low": 2000,
+        "critical_high": 30000,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Body Guard Cells",
+        "description": "Immune cells that fight infections"
+    },
+    "platelet_count": {
+        "display_name": "Platelet Count",
+        "unit": "cells/mcL",
+        "normal": {
+            "min": 150000,
+            "max": 400000
+        },
+        "borderline_low": 100000,
+        "borderline_high": 450000,
+        "critical_low": 50000,
+        "critical_high": 1000000,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Wound-Healing Particles",
+        "description": "Tiny cells that help blood clot when injured"
+    },
+    "total_cholesterol": {
+        "display_name": "Total Cholesterol",
+        "unit": "mg/dL",
+        "normal": {
+            "min": 0,
+            "max": 200
+        },
+        "borderline": {
+            "min": 200,
+            "max": 239
+        },
+        "concerning_threshold": 240,
+        "critical_threshold": 300,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Fat in Blood",
+        "description": "Total amount of cholesterol in your blood"
+    },
+    "hdl_cholesterol": {
+        "display_name": "HDL Cholesterol",
+        "unit": "mg/dL",
+        "normal_male": {
+            "min": 40,
+            "max": 999
+        },
+        "normal_female": {
+            "min": 50,
+            "max": 999
+        },
+        "borderline_male": {
+            "min": 35,
+            "max": 40
+        },
+        "borderline_female": {
+            "min": 40,
+            "max": 50
+        },
+        "critical_low_male": 35,
+        "critical_low_female": 40,
+        "gender_adjustment": true,
+        "reverse_risk": true,
+        "eli10_name": "Good Fat",
+        "description": "Good cholesterol that protects your heart"
+    },
+    "ldl_cholesterol": {
+        "display_name": "LDL Cholesterol",
+        "unit": "mg/dL",
+        "normal": {
+            "min": 0,
+            "max": 100
+        },
+        "borderline": {
+            "min": 100,
+            "max": 159
+        },
+        "concerning_threshold": 160,
+        "critical_threshold": 190,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Bad Fat",
+        "description": "Bad cholesterol that can clog arteries"
+    },
+    "triglycerides": {
+        "display_name": "Triglycerides",
+        "unit": "mg/dL",
+        "normal": {
+            "min": 0,
+            "max": 150
+        },
+        "borderline": {
+            "min": 150,
+            "max": 199
+        },
+        "concerning_threshold": 200,
+        "critical_threshold": 500,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Stored Energy Fat",
+        "description": "Type of fat found in your blood"
+    },
+    "alt_sgpt": {
+        "display_name": "ALT (SGPT)",
+        "unit": "U/L",
+        "normal_male": {
+            "min": 7,
+            "max": 56
+        },
+        "normal_female": {
+            "min": 7,
+            "max": 45
+        },
+        "borderline_high_male": 70,
+        "borderline_high_female": 56,
+        "critical_high": 200,
+        "gender_adjustment": true,
+        "age_adjustment": false,
+        "eli10_name": "Liver Health Marker",
+        "description": "Enzyme that shows how well your liver is working"
+    },
+    "ast_sgot": {
+        "display_name": "AST (SGOT)",
+        "unit": "U/L",
+        "normal": {
+            "min": 10,
+            "max": 40
+        },
+        "borderline_high": 50,
+        "concerning_threshold": 60,
+        "critical_threshold": 200,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Liver & Heart Marker",
+        "description": "Enzyme found in the liver and heart"
+    },
+    "creatinine": {
+        "display_name": "Creatinine",
+        "unit": "mg/dL",
+        "normal_male": {
+            "min": 0.74,
+            "max": 1.35
+        },
+        "normal_female": {
+            "min": 0.59,
+            "max": 1.04
+        },
+        "borderline_male": 1.5,
+        "borderline_female": 1.2,
+        "critical_high": 3.0,
+        "gender_adjustment": true,
+        "age_adjustment": false,
+        "eli10_name": "Kidney Filter Score",
+        "description": "Waste product that shows how well kidneys work"
+    },
+    "blood_urea": {
+        "display_name": "Blood Urea",
+        "unit": "mg/dL",
+        "normal": {
+            "min": 15,
+            "max": 45
+        },
+        "borderline_high": 55,
+        "concerning_threshold": 60,
+        "critical_threshold": 100,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Kidney Waste Level",
+        "description": "Waste product processed and removed by kidneys"
+    },
+    "uric_acid": {
+        "display_name": "Uric Acid",
+        "unit": "mg/dL",
+        "normal_male": {
+            "min": 3.4,
+            "max": 7.0
+        },
+        "normal_female": {
+            "min": 2.4,
+            "max": 6.0
+        },
+        "borderline_male": 8.0,
+        "borderline_female": 6.5,
+        "critical_high_male": 9.0,
+        "critical_high_female": 7.5,
+        "gender_adjustment": true,
+        "age_adjustment": false,
+        "eli10_name": "Joint Acid Level",
+        "description": "Acid that can form crystals in joints if too high"
+    },
+    "tsh": {
+        "display_name": "TSH",
+        "unit": "mIU/L",
+        "normal": {
+            "min": 0.4,
+            "max": 4.0
+        },
+        "borderline_high": 5.0,
+        "borderline_low": 0.3,
+        "critical_high": 10.0,
+        "critical_low": 0.1,
+        "gender_adjustment": false,
+        "age_adjustment": true,
+        "age_adjustments": {
+            "over_60": {
+                "max": 6.0
+            }
+        },
+        "eli10_name": "Thyroid Activity Dial",
+        "description": "Hormone that controls how fast your thyroid works"
+    },
+    "vitamin_d": {
+        "display_name": "Vitamin D (25-OH)",
+        "unit": "ng/mL",
+        "normal": {
+            "min": 30,
+            "max": 100
+        },
+        "borderline_low": 20,
+        "critical_low": 10,
+        "critical_high": 150,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Sunshine Vitamin",
+        "description": "Vitamin D levels in your blood (from sunlight and food)"
+    },
+    "vitamin_b12": {
+        "display_name": "Vitamin B12",
+        "unit": "pg/mL",
+        "normal": {
+            "min": 200,
+            "max": 900
+        },
+        "borderline_low": 150,
+        "critical_low": 100,
+        "critical_high": 2000,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Nerve & Energy Vitamin",
+        "description": "Essential vitamin for nerves and red blood cell production"
+    },
+    "ferritin": {
+        "display_name": "Ferritin",
+        "unit": "ng/mL",
+        "normal_male": {
+            "min": 24,
+            "max": 336
+        },
+        "normal_female": {
+            "min": 11,
+            "max": 307
+        },
+        "borderline_low_male": 15,
+        "borderline_low_female": 8,
+        "critical_low": 5,
+        "critical_high": 1000,
+        "gender_adjustment": true,
+        "age_adjustment": false,
+        "eli10_name": "Iron Storage Tank",
+        "description": "Protein that stores iron in your body"
+    },
+    "sodium": {
+        "display_name": "Sodium",
+        "unit": "mEq/L",
+        "normal": {
+            "min": 136,
+            "max": 145
+        },
+        "borderline_low": 130,
+        "borderline_high": 148,
+        "critical_low": 125,
+        "critical_high": 155,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Body Salt Level",
+        "description": "Controls water balance and nerve signals"
+    },
+    "potassium": {
+        "display_name": "Potassium",
+        "unit": "mEq/L",
+        "normal": {
+            "min": 3.5,
+            "max": 5.0
+        },
+        "borderline_low": 3.0,
+        "borderline_high": 5.5,
+        "critical_low": 2.5,
+        "critical_high": 6.5,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Heart Rhythm Mineral",
+        "description": "Essential mineral for heart and muscle function"
+    },
+    "calcium": {
+        "display_name": "Calcium",
+        "unit": "mg/dL",
+        "normal": {
+            "min": 8.5,
+            "max": 10.5
+        },
+        "borderline_low": 8.0,
+        "borderline_high": 11.0,
+        "critical_low": 7.0,
+        "critical_high": 13.0,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Bone Builder Mineral",
+        "description": "Mineral for strong bones and proper muscle/nerve function"
+    },
+    "hematocrit": {
+        "display_name": "Hematocrit",
+        "unit": "%",
+        "normal_male": {
+            "min": 41,
+            "max": 53
+        },
+        "normal_female": {
+            "min": 36,
+            "max": 46
+        },
+        "borderline_low_male": 37,
+        "borderline_low_female": 33,
+        "critical_low": 24,
+        "critical_high": 60,
+        "gender_adjustment": true,
+        "age_adjustment": false,
+        "eli10_name": "Red Cell Percentage",
+        "description": "Percentage of blood made up of red blood cells"
+    },
+    "rbc": {
+        "display_name": "Red Blood Cell Count",
+        "unit": "million/mcL",
+        "normal_male": {
+            "min": 4.7,
+            "max": 6.1
+        },
+        "normal_female": {
+            "min": 4.2,
+            "max": 5.4
+        },
+        "critical_low": 3.0,
+        "critical_high": 7.0,
+        "gender_adjustment": true,
+        "age_adjustment": false,
+        "eli10_name": "Oxygen Carrier Count",
+        "description": "Number of red blood cells carrying oxygen around your body"
+    },
+    "alkaline_phosphatase": {
+        "display_name": "Alkaline Phosphatase",
+        "unit": "U/L",
+        "normal": {
+            "min": 44,
+            "max": 147
+        },
+        "borderline_high": 180,
+        "critical_high": 400,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Bone & Liver Enzyme",
+        "description": "Enzyme found in bones, liver, and kidneys"
+    },
+    "total_bilirubin": {
+        "display_name": "Total Bilirubin",
+        "unit": "mg/dL",
+        "normal": {
+            "min": 0.1,
+            "max": 1.2
+        },
+        "borderline_high": 2.0,
+        "critical_high": 5.0,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Liver Cleanup Marker",
+        "description": "Yellow pigment produced when red blood cells break down"
+    },
+    "crp": {
+        "display_name": "C-Reactive Protein",
+        "unit": "mg/L",
+        "normal": {
+            "min": 0,
+            "max": 5.0
+        },
+        "borderline_high": 10.0,
+        "critical_high": 50.0,
+        "gender_adjustment": false,
+        "age_adjustment": false,
+        "eli10_name": "Inflammation Alert",
+        "description": "Protein that increases when there is inflammation in the body"
+    },
+    "esr": {
+        "display_name": "ESR",
+        "unit": "mm/hr",
+        "normal_male": {
+            "min": 0,
+            "max": 15
+        },
+        "normal_female": {
+            "min": 0,
+            "max": 20
+        },
+        "borderline_male": 25,
+        "borderline_female": 30,
+        "critical_high": 60,
+        "gender_adjustment": true,
+        "age_adjustment": true,
+        "age_adjustments": {
+            "over_50_male": {
+                "max": 20
+            },
+            "over_50_female": {
+                "max": 30
+            }
+        },
+        "eli10_name": "Inflammation Speed Test",
+        "description": "Rate at which red blood cells settle, indicating inflammation"
+    }
+}
